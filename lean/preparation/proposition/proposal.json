@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The ring $R$ is associative with identity, has $1\\ne 0$, and satisfies $ab=0\\Longrightarrow a=0\\lor b=0$ for all $a,b\\in R$.",
+      "id": "base-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (R : Type u) [Ring R] [Nontrivial R] [NoZeroDivisors R],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Noncommutativity means $ab\\ne ba$ for some pair.",
+      "id": "noncommutativity",
+      "lean_fragment": "  ∀ (R : Type u) [Ring R] [Nontrivial R] [NoZeroDivisors R],\n    (∃ a b : R, a * b ≠ b * a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The duo property means $aR=Ra$ for each $a\\in R$.",
+      "id": "duo",
+      "lean_fragment": "def RomanivSixOneDuo.IsDuo (R : Type*) [Ring R] : Prop :=\n  ∀ a x : R, (∃ r : R, x = a * r) ↔ (∃ r : R, x = r * a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under the duo property the Bézout condition says $aR+bR=dR$ for every pair $a,b$ and some $d$.",
+      "id": "bezout",
+      "lean_fragment": "def RomanivSixOneDuo.IsBezout (R : Type*) [Ring R] : Prop :=\n  ∀ a b : R, ∃ d : R, ∀ x : R,\n    (∃ r s : R, x = a * r + b * s) ↔ (∃ t : R, x = d * t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The elementary divisor property of $R$ says that for every rectangular $m\\times n$ matrix $A$ there are $P\\in\\mathrm{GL}_m(R)$ and $Q\\in\\mathrm{GL}_n(R)$ such that $PAQ$ is diagonal, with entries $d_i\\ (0\\le i<\\min(m,n))$ satisfying $d_{i+1}\\in d_iR$ whenever both indices are on the diagonal.",
+      "id": "elementary-divisors",
+      "lean_fragment": "def RomanivSixOneDuo.HasElementaryDivisors (R : Type*) [Ring R] : Prop :=\n  ∀ (m n : ℕ) (A : Matrix (Fin m) (Fin n) R),\n    ∃ (P : (RomanivSixOneDuo.Square R m)ˣ) (Q : (RomanivSixOneDuo.Square R n)ˣ) (d : ℕ → R),\n      (P : RomanivSixOneDuo.Square R m) * A * (Q : RomanivSixOneDuo.Square R n) =\n        (fun i j => if i.val = j.val then d i.val else 0) ∧\n      ∀ i : ℕ, i + 1 < min m n → ∃ c : R, d (i + 1) = d i * c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $A\\in M_2(R)$ is full if $\\sum_{i=0}^{k-1}X_iAY_i=I_2$ for some finite family $X_i,Y_i\\in M_2(R)$.",
+      "id": "fullness",
+      "lean_fragment": "def RomanivSixOneDuo.IsFull {R : Type*} [Ring R] (A : RomanivSixOneDuo.Square R 2) : Prop :=\n  ∃ (n : ℕ) (X Y : Fin n → RomanivSixOneDuo.Square R 2), ∑ i, X i * A * Y i = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is nonsingular if $AB=0\\Longrightarrow B=0$ and $BA=0\\Longrightarrow B=0$ for all $B\\in M_2(R)$.",
+      "id": "nonsingularity",
+      "lean_fragment": "def RomanivSixOneDuo.IsNonsingular {R : Type*} [Ring R] (A : RomanivSixOneDuo.Square R 2) : Prop :=\n  (∀ B : RomanivSixOneDuo.Square R 2, A * B = 0 → B = 0) ∧\n  (∀ B : RomanivSixOneDuo.Square R 2, B * A = 0 → B = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is nontrivially clear if $A=B+V$ for some $B\\in M_2(R)$ and $V,W\\in\\mathrm{GL}_2(R)$ with $BWB=B$, $B\\ne 0$, and $B\\notin\\mathrm{GL}_2(R)$.",
+      "id": "nontrivial-clear-decomposition",
+      "lean_fragment": "def RomanivSixOneDuo.IsNontriviallyClear {R : Type*} [Ring R]\n    (A : RomanivSixOneDuo.Square R 2) : Prop :=\n  ∃ (B : RomanivSixOneDuo.Square R 2) (V W : (RomanivSixOneDuo.Square R 2)ˣ),\n    A = B + (V : RomanivSixOneDuo.Square R 2) ∧ B * (W : RomanivSixOneDuo.Square R 2) * B = B ∧\n      B ≠ 0 ∧ ¬ IsUnit B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $R$ an elementary divisor domain if and only if every full nonsingular matrix",
+      "id": "forward-implication",
+      "lean_fragment": "    (RomanivSixOneDuo.HasElementaryDivisors R ↔\n      ∀ A : RomanivSixOneDuo.Square R 2,\n        RomanivSixOneDuo.IsFull A → RomanivSixOneDuo.IsNonsingular A →\n          RomanivSixOneDuo.IsNontriviallyClear A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if and only if every full nonsingular matrix $A\\in M_2(R)$ is nontrivially clear?",
+      "id": "reverse-implication",
+      "lean_fragment": "    (RomanivSixOneDuo.HasElementaryDivisors R ↔\n      ∀ A : RomanivSixOneDuo.Square R 2,\n        RomanivSixOneDuo.IsFull A → RomanivSixOneDuo.IsNonsingular A →\n          RomanivSixOneDuo.IsNontriviallyClear A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1a59254816cc195dca2dc553821466a02f90d1a3",
+  "reading": {
+    "en": {
+      "contribution": "This formulation states both directions of the proposed criterion. It specifies the rectangular diagonal reduction, the matrix hypotheses, and the unit regular summand and unit required by the decomposition.",
+      "credit": "Oleh Romaniv posed the extension question and proved the commutative criterion. His paper credits the earlier matrix result to Zabavsky, Domsha and Romaniv and uses Dubrovin’s idempotent criterion in the commutative reverse direction.",
+      "motivation": "Romaniv asks whether nontrivial clear decompositions of full nonsingular matrices still detect elementary divisor domains in the noncommutative duo Bézout setting.",
+      "statement": "Let $R$ be a noncommutative duo Bézout domain. Is $R$ an elementary divisor domain if and only if every full nonsingular matrix $A\\in M_2(R)$ is nontrivially clear?",
+      "title": "The elementary divisor criterion for noncommutative duo Bézout domains"
+    },
+    "zh": {
+      "contribution": "本题保留判据的充分性与必要性，并明确矩形矩阵的对角化、二阶矩阵的满与非奇异条件，以及分解中的单位正则非零非单位部分和单位部分。",
+      "credit": "奥列格·罗马尼夫提出推广问题并证明交换情形的判据。论文追溯扎巴夫斯基、多姆沙和罗马尼夫的早期矩阵结果，并在交换情形的反向使用杜布罗温的幂等元判据。",
+      "motivation": "奥列格·罗马尼夫询问，在非交换的双边 Bézout 整环上，满且非奇异的二阶矩阵能否仍凭非平凡清晰分解刻画初等因子整环。",
+      "statement": "设 $R$ 为非交换 duo Bézout 整环。$R$ 是初等因子整环，当且仅当每个满且非奇异的矩阵 $A\\in M_2(R)$ 都是非平凡 clear 的，这一充要条件是否成立？",
+      "title": "非交换 duo Bézout 整环的初等因子判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-002532-2299-ElementaryDivisorCriterionForNoncommutativeDuoBezoutDomains",
+  "review_scope": {
+    "boundary_cases": "The zero ring and commutative rings are excluded by the hypotheses. The empty rectangular case is allowed. The decomposition excludes zero and unit regular summands that are units.",
+    "correspondence": {
+      "conclusion": "Within each eligible domain the elementary divisor property is equivalent in both directions to the uniform matrix test for nontrivial clear decompositions.",
+      "correspondence": "The outer Lean quantification gives the domain class and the iff expresses the two directions. The auxiliary definitions realize the individual ideal and matrix conditions of the manuscript.",
+      "definitions": "The manuscript uses principal ideal equality for duo, principality of finitely generated ideals for Bézout, diagonal reduction with divisibility for elementary divisors, and the full, nonsingular and nontrivially clear matrix conditions.",
+      "hypotheses": "The base is a nonzero associative unital domain with a pair of noncommuting elements. It is duo and Bézout. The matrix test covers all full nonsingular matrices of order two over that base.",
+      "reviewer": "site-review-SogNHrpwOsr03SgKdm3RNaWQPekq-rT_I_D6OaqFMYo",
+      "scope": "The selected branch is the original yes or no criterion for noncommutative duo Bézout domains. Its companion distributive branch and the separate numbered questions have their own source scope.",
+      "source_statement": "Oleh Romaniv asks in the first question of section six whether the equivalence in Theorem Three dot One extends to noncommutative duo Bézout domains or distributive Bézout domains. The manuscript selects the first named branch."
+    },
+    "dependencies": "The definitions use basic ring, matrix, unit and finite sum operations. The proof in the source is used to locate the original criterion and its precise hypotheses.",
+    "domains": "The scalar carrier has the ring, nontriviality and absence of zero divisors assumptions. The test matrices have order two. Diagonal reduction ranges over all finite rectangular shapes.",
+    "nonvacuity": "Noncommutative division rings give eligible base domains. The identity matrix is full and nonsingular in every eligible matrix algebra.",
+    "preparer": "site-publication-1a59254816cc195dca2dc553821466a02f90d1a3",
+    "reviewer": "site-review-SogNHrpwOsr03SgKdm3RNaWQPekq-rT_I_D6OaqFMYo",
+    "source_sha256": "c8a6bc7a2020e1a772f67d497751d72bb0d95d00e86e240686ed62f88f56158d",
+    "target_digest": "d20e33314c6892e1d55002d4d8e0c21009523197792ce3b239fb442d6263345e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleh Romaniv"
+    ],
+    "locator": "Printed page 13, Section 6, Question (1), the noncommutative duo Bézout domain case.",
+    "path": "README.md",
+    "prior_credit": "Oleh Romaniv proved the commutative criterion in Theorem 3.1 and gave the idempotent construction over associative rings. The commutative criterion builds on Zabavsky, Domsha and Romaniv and uses Dubrovin’s idempotent criterion.",
+    "revision": "1a59254816cc195dca2dc553821466a02f90d1a3",
+    "sha256": "c8a6bc7a2020e1a772f67d497751d72bb0d95d00e86e240686ed62f88f56158d"
+  },
+  "source_digest": "c8a6bc7a2020e1a772f67d497751d72bb0d95d00e86e240686ed62f88f56158d",
+  "sources": {
+    "README.md": {
+      "sha256": "c8a6bc7a2020e1a772f67d497751d72bb0d95d00e86e240686ed62f88f56158d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev RomanivSixOneDuo.Square (R : Type*) (n : ℕ) := Matrix (Fin n) (Fin n) R\n\ndef RomanivSixOneDuo.IsDuo (R : Type*) [Ring R] : Prop :=\n  ∀ a x : R, (∃ r : R, x = a * r) ↔ (∃ r : R, x = r * a)\n\ndef RomanivSixOneDuo.IsBezout (R : Type*) [Ring R] : Prop :=\n  ∀ a b : R, ∃ d : R, ∀ x : R,\n    (∃ r s : R, x = a * r + b * s) ↔ (∃ t : R, x = d * t)\n\ndef RomanivSixOneDuo.HasElementaryDivisors (R : Type*) [Ring R] : Prop :=\n  ∀ (m n : ℕ) (A : Matrix (Fin m) (Fin n) R),\n    ∃ (P : (RomanivSixOneDuo.Square R m)ˣ) (Q : (RomanivSixOneDuo.Square R n)ˣ) (d : ℕ → R),\n      (P : RomanivSixOneDuo.Square R m) * A * (Q : RomanivSixOneDuo.Square R n) =\n        (fun i j => if i.val = j.val then d i.val else 0) ∧\n      ∀ i : ℕ, i + 1 < min m n → ∃ c : R, d (i + 1) = d i * c\n\ndef RomanivSixOneDuo.IsFull {R : Type*} [Ring R] (A : RomanivSixOneDuo.Square R 2) : Prop :=\n  ∃ (n : ℕ) (X Y : Fin n → RomanivSixOneDuo.Square R 2), ∑ i, X i * A * Y i = 1\n\ndef RomanivSixOneDuo.IsNonsingular {R : Type*} [Ring R] (A : RomanivSixOneDuo.Square R 2) : Prop :=\n  (∀ B : RomanivSixOneDuo.Square R 2, A * B = 0 → B = 0) ∧\n  (∀ B : RomanivSixOneDuo.Square R 2, B * A = 0 → B = 0)\n\ndef RomanivSixOneDuo.IsNontriviallyClear {R : Type*} [Ring R]\n    (A : RomanivSixOneDuo.Square R 2) : Prop :=\n  ∃ (B : RomanivSixOneDuo.Square R 2) (V W : (RomanivSixOneDuo.Square R 2)ˣ),\n    A = B + (V : RomanivSixOneDuo.Square R 2) ∧ B * (W : RomanivSixOneDuo.Square R 2) * B = B ∧\n      B ≠ 0 ∧ ¬ IsUnit B\n\nuniverse u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type u) [Ring R] [Nontrivial R] [NoZeroDivisors R],\n    (∃ a b : R, a * b ≠ b * a) →\n    RomanivSixOneDuo.IsDuo R →\n    RomanivSixOneDuo.IsBezout R →\n    (RomanivSixOneDuo.HasElementaryDivisors R ↔\n      ∀ A : RomanivSixOneDuo.Square R 2,\n        RomanivSixOneDuo.IsFull A → RomanivSixOneDuo.IsNonsingular A →\n          RomanivSixOneDuo.IsNontriviallyClear A)\n",
+    "state": "preparing",
+    "target_digest": "d20e33314c6892e1d55002d4d8e0c21009523197792ce3b239fb442d6263345e"
+  },
+  "target_id": "proposition"
+}
