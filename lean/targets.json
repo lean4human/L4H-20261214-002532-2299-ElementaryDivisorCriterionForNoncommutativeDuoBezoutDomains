@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d20e33314c6892e1d55002d4d8e0c21009523197792ce3b239fb442d6263345e",
-      "source": {
-        "revision": "1a59254816cc195dca2dc553821466a02f90d1a3",
-        "path": "README.md",
-        "sha256": "c8a6bc7a2020e1a772f67d497751d72bb0d95d00e86e240686ed62f88f56158d",
-        "authors": [
-          "Oleh Romaniv"
-        ],
-        "locator": "Printed page 13, Section 6, Question (1), the noncommutative duo Bézout domain case.",
-        "prior_credit": "Oleh Romaniv proved the commutative criterion in Theorem 3.1 and gave the idempotent construction over associative rings. The commutative criterion builds on Zabavsky, Domsha and Romaniv and uses Dubrovin’s idempotent criterion."
-      },
       "reading": {
         "en": {
           "statement": "Let $R$ be a noncommutative duo Bézout domain. Is $R$ an elementary divisor domain if and only if every full nonsingular matrix $A\\in M_2(R)$ is nontrivially clear?",
@@ -35,7 +23,43 @@
           "title": "非交换 duo Bézout 整环的初等因子判据",
           "value": "此题检验在非交换 duo 整环上，满且非奇异的二阶矩阵的非平凡 clear 分解能否仍然刻画初等因子整环。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The zero ring and commutative rings are excluded by the hypotheses. The empty rectangular case is allowed. The decomposition excludes zero and unit regular summands that are units.",
+        "correspondence": {
+          "conclusion": "Within each eligible domain the elementary divisor property is equivalent in both directions to the uniform matrix test for nontrivial clear decompositions.",
+          "correspondence": "The outer Lean quantification gives the domain class and the iff expresses the two directions. The auxiliary definitions realize the individual ideal and matrix conditions of the manuscript.",
+          "definitions": "The manuscript uses principal ideal equality for duo, principality of finitely generated ideals for Bézout, diagonal reduction with divisibility for elementary divisors, and the full, nonsingular and nontrivially clear matrix conditions.",
+          "hypotheses": "The base is a nonzero associative unital domain with a pair of noncommuting elements. It is duo and Bézout. The matrix test covers all full nonsingular matrices of order two over that base.",
+          "reviewer": "site-review-SogNHrpwOsr03SgKdm3RNaWQPekq-rT_I_D6OaqFMYo",
+          "scope": "The selected branch is the original yes or no criterion for noncommutative duo Bézout domains. Its companion distributive branch and the separate numbered questions have their own source scope.",
+          "source_statement": "Oleh Romaniv asks in the first question of section six whether the equivalence in Theorem Three dot One extends to noncommutative duo Bézout domains or distributive Bézout domains. The manuscript selects the first named branch."
+        },
+        "dependencies": "The definitions use basic ring, matrix, unit and finite sum operations. The proof in the source is used to locate the original criterion and its precise hypotheses.",
+        "domains": "The scalar carrier has the ring, nontriviality and absence of zero divisors assumptions. The test matrices have order two. Diagonal reduction ranges over all finite rectangular shapes.",
+        "evidence": {
+          "audit_sha256": "7005dd784ac20632935e268e4c1be167bde7a8b1002cbf79f5a8f1994c741290",
+          "owner_pull_request": 1,
+          "proposal_sha256": "79dd6d99e267431ecae5e7824addfc6b07c4fde3c501635ab14ffd9425784da0"
+        },
+        "nonvacuity": "Noncommutative division rings give eligible base domains. The identity matrix is full and nonsingular in every eligible matrix algebra.",
+        "preparer": "site-publication-1a59254816cc195dca2dc553821466a02f90d1a3",
+        "reviewer": "site-review-SogNHrpwOsr03SgKdm3RNaWQPekq-rT_I_D6OaqFMYo",
+        "source_sha256": "c8a6bc7a2020e1a772f67d497751d72bb0d95d00e86e240686ed62f88f56158d",
+        "target_digest": "d20e33314c6892e1d55002d4d8e0c21009523197792ce3b239fb442d6263345e"
+      },
+      "source": {
+        "authors": [
+          "Oleh Romaniv"
+        ],
+        "locator": "Printed page 13, Section 6, Question (1), the noncommutative duo Bézout domain case.",
+        "path": "README.md",
+        "prior_credit": "Oleh Romaniv proved the commutative criterion in Theorem 3.1 and gave the idempotent construction over associative rings. The commutative criterion builds on Zabavsky, Domsha and Romaniv and uses Dubrovin’s idempotent criterion.",
+        "revision": "1a59254816cc195dca2dc553821466a02f90d1a3",
+        "sha256": "c8a6bc7a2020e1a772f67d497751d72bb0d95d00e86e240686ed62f88f56158d"
+      },
+      "state": "ready",
+      "target_digest": "d20e33314c6892e1d55002d4d8e0c21009523197792ce3b239fb442d6263345e"
     }
   }
 }
