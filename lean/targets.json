@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-002532-2299-ElementaryDivisorCriterionForNoncommutativeDuoBezoutDomains",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d20e33314c6892e1d55002d4d8e0c21009523197792ce3b239fb442d6263345e",
+      "source": {
+        "revision": "1a59254816cc195dca2dc553821466a02f90d1a3",
+        "path": "README.md",
+        "sha256": "c8a6bc7a2020e1a772f67d497751d72bb0d95d00e86e240686ed62f88f56158d",
+        "authors": [
+          "Oleh Romaniv"
+        ],
+        "locator": "Printed page 13, Section 6, Question (1), the noncommutative duo Bézout domain case.",
+        "prior_credit": "Oleh Romaniv proved the commutative criterion in Theorem 3.1 and gave the idempotent construction over associative rings. The commutative criterion builds on Zabavsky, Domsha and Romaniv and uses Dubrovin’s idempotent criterion."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $R$ be a noncommutative duo Bézout domain. Is $R$ an elementary divisor domain if and only if every full nonsingular matrix $A\\in M_2(R)$ is nontrivially clear?",
+          "title": "The elementary divisor criterion for noncommutative duo Bézout domains",
+          "value": "The question tests whether nontrivial clear decompositions of full nonsingular two-by-two matrices still characterize elementary divisor domains when the base domain is noncommutative and duo."
+        },
+        "zh": {
+          "statement": "设 $R$ 为非交换 duo Bézout 整环。$R$ 是初等因子整环，当且仅当每个满且非奇异的矩阵 $A\\in M_2(R)$ 都是非平凡 clear 的，这一充要条件是否成立？",
+          "title": "非交换 duo Bézout 整环的初等因子判据",
+          "value": "此题检验在非交换 duo 整环上，满且非奇异的二阶矩阵的非平凡 clear 分解能否仍然刻画初等因子整环。"
+        }
+      }
+    }
+  }
 }
